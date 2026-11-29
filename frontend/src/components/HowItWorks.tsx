@@ -37,26 +37,26 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div className="space-y-3">
           <p className="text-sm font-bold uppercase tracking-wider text-brand-teal">
             — HOW IT WORKS
           </p>
-          <h2 className="text-4xl font-extrabold text-brand-navy md:text-5xl">
+          <h2 className="text-3xl font-extrabold text-brand-navy sm:text-4xl md:text-5xl">
             A clear path to a stronger partnership.
           </h2>
         </div>
         <Link
           href="/about"
-          className="text-lg font-bold text-brand-navy hover:text-brand-teal"
+          className="inline-flex min-h-11 items-center text-base font-bold text-brand-navy hover:text-brand-teal sm:text-lg"
         >
           Our approach →
         </Link>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
         {HOW_IT_WORKS_STEPS.map((step) => (
           <div
             key={step.num}

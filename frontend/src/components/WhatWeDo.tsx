@@ -57,8 +57,8 @@ const SERVICES_LIST = [
 
 export function WhatWeDo() {
   return (
-    <section id="services" className="bg-[#F4F7FB] py-20 md:py-28">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-[60px]">
+    <section id="services" className="bg-[#F4F7FB] py-12 sm:py-16 md:py-28">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-[60px]">
         {/* Header */}
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -68,21 +68,21 @@ export function WhatWeDo() {
                 What we do
               </p>
             </div>
-            <h2 className="mt-8 text-5xl font-bold leading-[1.1] tracking-tight text-brand-navy md:text-6xl">
+            <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-brand-navy sm:mt-8 sm:text-4xl md:text-5xl lg:text-6xl">
               Your ambitions.
-              <br />
-              Our expertise.
+              <br className="hidden md:block" />
+              {" "}Our expertise.
             </h2>
           </div>
 
           <div className="lg:max-w-[560px] lg:justify-self-end lg:pt-10">
-            <p className="text-xl leading-9 text-slate-500">
+            <p className="text-base leading-7 text-slate-500 sm:text-lg sm:leading-8 md:text-xl md:leading-9">
               Connected solutions that strengthen your operations, elevate
               customer experiences and unlock the potential of your people.
             </p>
             <Link
               href="/#services"
-              className="mt-8 inline-flex items-center gap-3 text-xl font-medium text-brand-navy transition hover:text-brand-teal"
+              className="mt-6 inline-flex min-h-11 items-center gap-3 text-base font-medium text-brand-navy transition hover:text-brand-teal sm:mt-8 sm:text-lg"
             >
               View all services
               <ArrowRight className="h-5 w-5" />
@@ -91,12 +91,12 @@ export function WhatWeDo() {
         </div>
 
         {/* Cards */}
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:mt-12 sm:gap-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {SERVICES_LIST.map(({ num, icon: Icon, title, description, href }) => (
             <Link
               key={num}
               href={href}
-              className="group flex flex-col rounded-md border border-slate-200 bg-white p-10 transition hover:border-brand-teal hover:shadow-lg"
+              className="group flex min-w-0 flex-col rounded-md border border-slate-200 bg-white p-6 transition hover:border-brand-teal hover:shadow-lg sm:p-8 lg:p-10"
             >
               <div className="flex items-start justify-between">
                 <span className="flex h-[72px] w-[72px] items-center justify-center rounded-md bg-teal-50 text-brand-teal">
@@ -105,14 +105,14 @@ export function WhatWeDo() {
                 <span className="text-3xl font-light text-slate-200">{num}</span>
               </div>
 
-              <h3 className="mt-10 text-3xl font-bold leading-tight text-brand-navy">
+              <h3 className="mt-8 text-2xl font-bold leading-tight text-brand-navy sm:mt-10 sm:text-3xl">
                 {title}
               </h3>
-              <p className="mt-5 text-lg leading-8 text-slate-500">
+              <p className="mt-4 text-base leading-7 text-slate-500 sm:mt-5 sm:text-lg sm:leading-8">
                 {description}
               </p>
 
-              <span className="mt-auto inline-flex items-center gap-3 pt-10 text-base font-semibold text-brand-navy transition group-hover:text-brand-teal">
+              <span className="mt-auto inline-flex min-h-11 items-center gap-3 pt-8 text-base font-semibold text-brand-navy transition group-hover:text-brand-teal sm:pt-10">
                 Explore service
                 <ArrowRight className="h-5 w-5" />
               </span>

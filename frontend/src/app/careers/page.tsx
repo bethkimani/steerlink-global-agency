@@ -17,7 +17,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title="Grow with a team that connects people."
         subtitle="Explore confirmed opportunities or share your details for future consideration."
-        image="/recruitment.jpg"
+        image="/recruitment.jpg.jpg"
       />
       <CareersSection />
       <Footer />

@@ -93,9 +93,9 @@ export default function AboutPage() {
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy/95 via-brand-navy/80 to-brand-navy/30" />
 
-          <div className="mx-auto flex max-w-7xl flex-col justify-center gap-6 px-4 py-20 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col justify-center gap-5 px-4 py-12 sm:gap-6 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
             <Eyebrow light>ABOUT STEERLINK</Eyebrow>
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
               Human connections. Global possibilities.
             </h1>
             <p className="max-w-2xl text-base text-slate-200 sm:text-lg">
@@ -108,15 +108,15 @@ export default function AboutPage() {
         {/* 2. WHO WE ARE */}
         <section
           id="who-we-are"
-          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
+          className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
         >
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div className="space-y-6">
               <Eyebrow>WHO WE ARE</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl md:text-5xl">
                 Driven by people.
-                <br />
-                Focused on your business.
+                <br className="hidden md:block" />
+                {" "}Focused on your business.
               </h2>
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 STEERLINK GLOBAL AGENCY LTD is a Kenya-based international
@@ -132,7 +132,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="relative h-[420px] overflow-hidden rounded-sm sm:h-[520px] lg:h-[600px]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm sm:aspect-auto sm:h-[520px] lg:h-[600px]">
               <Image
                 src="/about-who-we-are.jpg.jpg"
                 alt="Business professionals shaking hands with the Nairobi skyline behind them"
@@ -145,14 +145,14 @@ export default function AboutPage() {
         </section>
 
         {/* 3. MISSION & VISION */}
-        <section className="bg-slate-50 px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-          <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-2">
-            <div className="space-y-6">
+        <section className="bg-slate-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
+            <div className="space-y-5 sm:space-y-6">
               <Eyebrow>OUR MISSION</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl md:text-5xl">
                 Support businesses.
-                <br />
-                Empower people.
+                <br className="hidden md:block" />
+                {" "}Empower people.
               </h2>
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 To help organisations deliver thoughtful customer experiences
@@ -161,12 +161,12 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               <Eyebrow>OUR VISION</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl md:text-5xl">
                 A connected future.
-                <br />
-                Shared possibilities.
+                <br className="hidden md:block" />
+                {" "}Shared possibilities.
               </h2>
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 To be a trusted bridge between Kenyan talent and global
@@ -178,15 +178,15 @@ export default function AboutPage() {
         </section>
 
         {/* 4. VALUES */}
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
           <div className="space-y-6">
             <Eyebrow>WHAT WE STAND FOR</Eyebrow>
-            <h2 className="text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
+            <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl md:text-5xl">
               Our values guide every connection.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-8 sm:mt-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
             {VALUES.map((value) => (
               <div key={value.title} className="space-y-3">
                 <h3 className="text-2xl font-bold text-brand-navy">
@@ -201,14 +201,14 @@ export default function AboutPage() {
         </section>
 
         {/* 5. WHY STEERLINK */}
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid gap-12 lg:grid-cols-2">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid gap-8 sm:gap-12 lg:grid-cols-2">
             <div className="space-y-6">
               <Eyebrow>WHY STEERLINK</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-tight text-brand-navy sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl md:text-5xl">
                 A partner invested
-                <br />
-                in your <span className="text-brand-teal">success.</span>
+                <br className="hidden md:block" />
+                {" "}in your <span className="text-brand-teal">success.</span>
               </h2>
               <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
                 We bring together people, processes and purpose to help your
@@ -246,14 +246,14 @@ export default function AboutPage() {
         </section>
 
         {/* 6. CTA BANNER */}
-        <section className="bg-[#173a5e] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-24">
-          <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <section className="bg-[#173a5e] px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="space-y-5">
               <Eyebrow light>YOUR NEXT CHAPTER STARTS HERE</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+              <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
                 Better business begins
-                <br />
-                with a conversation.
+                <br className="hidden md:block" />
+                {" "}with a conversation.
               </h2>
               <p className="text-base text-slate-200">
                 Let&rsquo;s find the right people, processes and support for
@@ -263,7 +263,7 @@ export default function AboutPage() {
 
             <Link
               href="/#request-proposal"
-              className="inline-flex shrink-0 items-center gap-3 self-start rounded-md bg-brand-amber px-7 py-4 text-base font-semibold text-white transition hover:opacity-95 md:self-center"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-3 self-start rounded-md bg-brand-amber px-5 py-4 text-base font-semibold text-white transition hover:opacity-95 sm:w-auto sm:px-7 md:self-center"
             >
               Request a Proposal
               <ArrowRight className="h-5 w-5" />

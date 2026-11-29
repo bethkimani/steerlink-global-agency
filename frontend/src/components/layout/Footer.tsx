@@ -19,19 +19,19 @@ export default function Footer() {
   const link = "text-[#c3ccd8] transition hover:text-white";
   return (
     <footer className="bg-[#071a2f] text-white">
-      <div className="mx-auto grid max-w-[1400px] gap-14 px-6 py-20 md:px-[60px] lg:grid-cols-[1.3fr_1fr_1.1fr_1.2fr]">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 sm:gap-14 sm:px-6 sm:py-16 md:grid-cols-2 md:px-[60px] lg:grid-cols-[1.3fr_1fr_1.1fr_1.2fr] lg:py-20">
         <div>
           <p className="text-3xl font-extrabold">
             STEERLINK <span className="text-lg font-bold text-[#D4A24C]">GLOBAL</span>
           </p>
-          <p className="mt-10 text-2xl leading-10">Human connections.<br />Global possibilities.</p>
+          <p className="mt-6 text-xl leading-8 sm:mt-10 sm:text-2xl sm:leading-10">Human connections.<br />Global possibilities.</p>
           <p className="mt-8 max-w-[340px] leading-7 text-[#8e9bb0]">
             Your outsourcing and workforce solutions partner, based in Kenya and built for a connected world.
           </p>
           <p className="mt-10 flex items-center gap-2 text-[#D4A24C]">
             <MapPin className="h-5 w-5" aria-hidden />Nairobi, Kenya
           </p>
-          <a href="mailto:info@steerlinkcx.com" className="mt-2 block text-[#c3ccd8] hover:text-white">
+          <a href="mailto:info@steerlinkcx.com" className="mt-2 block break-all text-[#c3ccd8] hover:text-white">
             info@steerlinkcx.com
           </a>
         </div>
@@ -69,10 +69,10 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-6 md:px-[60px]">
-        <div className="flex flex-col gap-4 border-t border-white/15 py-8 text-sm text-[#8e9bb0] md:flex-row md:justify-between">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-[60px]">
+      <div className="flex flex-col gap-4 border-t border-white/15 py-8 text-sm text-[#8e9bb0] md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} Steerlink Global Agency Ltd.</p>
-          <ul className="flex flex-wrap gap-8">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {legal.map(([label, href]) => (
               <li key={href}><Link href={href} className="hover:text-white">{label}</Link></li>
             ))}

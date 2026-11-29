@@ -10,8 +10,8 @@ const POINTS = [
 
 export function OurGlobalAdvantage() {
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-[60px] lg:grid-cols-2 lg:gap-20">
+    <section className="bg-white py-12 sm:py-16 md:py-28">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-8 px-4 sm:gap-12 sm:px-6 md:px-[60px] lg:grid-cols-2 lg:gap-20">
         {/* Image card */}
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md lg:aspect-auto lg:h-[630px]">
           <Image
@@ -21,14 +21,14 @@ export function OurGlobalAdvantage() {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
-          <div className="absolute inset-x-[38px] bottom-[38px] flex items-center gap-6 bg-[#071E3D] px-9 py-8 text-white">
+          <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 bg-[#071E3D] px-4 py-4 text-white sm:inset-x-[38px] sm:bottom-[38px] sm:gap-6 sm:px-9 sm:py-8">
             <Globe
-              className="h-9 w-9 shrink-0 text-brand-amber"
+              className="h-7 w-7 shrink-0 text-brand-amber sm:h-9 sm:w-9"
               strokeWidth={1.5}
             />
             <div>
-              <p className="text-xl font-normal">Local expertise.</p>
-              <p className="mt-1 text-xl font-bold">International perspective.</p>
+              <p className="text-base font-normal sm:text-xl">Local expertise.</p>
+              <p className="mt-1 text-base font-bold sm:text-xl">International perspective.</p>
             </div>
           </div>
         </div>
@@ -42,22 +42,22 @@ export function OurGlobalAdvantage() {
             </p>
           </div>
 
-          <h2 className="mt-8 text-5xl font-bold leading-[1.1] tracking-tight text-brand-navy md:text-6xl">
+          <h2 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight text-brand-navy sm:mt-8 sm:text-4xl md:text-5xl lg:text-6xl">
             Rooted in Kenya.
-            <br />
-            Ready for the <span className="text-brand-teal">world.</span>
+            <br className="hidden md:block" />
+            {" "}Ready for the <span className="text-brand-teal">world.</span>
           </h2>
 
-          <p className="mt-10 max-w-[720px] text-xl leading-9 text-slate-500">
+          <p className="mt-6 max-w-[720px] text-base leading-7 text-slate-500 sm:mt-8 sm:text-lg sm:leading-8 md:mt-10 md:text-xl md:leading-9">
             People make the difference. From Nairobi, we connect international
             businesses with dedicated talent and a partnership mindset.
           </p>
 
-          <ul className="mt-10 space-y-5">
+          <ul className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
             {POINTS.map((point) => (
               <li
                 key={point}
-                className="flex items-center gap-5 text-lg text-brand-navy"
+                className="flex items-start gap-4 text-base leading-7 text-brand-navy sm:items-center sm:gap-5 sm:text-lg"
               >
                 <Check
                   className="h-6 w-6 shrink-0 text-brand-teal"
@@ -70,7 +70,7 @@ export function OurGlobalAdvantage() {
 
           <Link
             href="/about"
-            className="mt-12 inline-flex items-center gap-4 rounded-sm bg-brand-teal px-12 py-5 text-xl font-medium text-brand-navy transition hover:opacity-95"
+            className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-sm bg-brand-teal px-5 py-4 text-base font-medium text-brand-navy transition hover:opacity-95 sm:mt-12 sm:w-auto sm:gap-4 sm:px-12 sm:py-5 sm:text-xl"
           >
             Discover the Steerlink advantage
             <ArrowRight className="h-5 w-5" />

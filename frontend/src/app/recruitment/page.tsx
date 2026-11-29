@@ -20,7 +20,7 @@ export default function RecruitmentPage() {
         eyebrow="Recruitment & Workforce Solutions"
         title="The right people change everything."
         subtitle="Connecting employers with talent and candidates with possibilities, through a thoughtful, people-first hiring approach."
-        image="/recruitment.jpg"
+        image="/recruitment.jpg.jpg"
       />
       <AudienceCards />
       <HiringJourney />

@@ -27,7 +27,7 @@ type Values = {
 };
 
 const inputClass =
-  "mt-3 w-full rounded-sm border border-slate-200 bg-[#F4F7FB] px-5 py-4 text-lg text-[#0B1F3A] placeholder:text-slate-400 focus:border-[#1BB5A6] focus:outline-none focus:ring-2 focus:ring-[#1BB5A6]/30";
+  "mt-3 min-w-0 w-full rounded-sm border border-slate-200 bg-[#F4F7FB] px-4 py-4 text-base text-[#0B1F3A] placeholder:text-slate-400 focus:border-[#1BB5A6] focus:outline-none focus:ring-2 focus:ring-[#1BB5A6]/30 sm:px-5 sm:text-lg";
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: ReactNode }) {
   return (
@@ -84,17 +84,17 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
   };
 
   return (
-    <section className="bg-[#F4F7FB] py-20 md:py-28">
-      <div className="mx-auto grid max-w-[1400px] gap-16 px-6 md:px-[60px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+    <section className="bg-[#F4F7FB] py-12 sm:py-16 md:py-28">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:gap-16 sm:px-6 md:px-[60px] lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
         {/* Left column */}
         <div>
           <Eyebrow>A conversation with possibilities</Eyebrow>
-          <h2 className="mt-8 text-5xl font-bold leading-[1.15] tracking-tight text-[#0B1F3A] md:text-6xl">
+          <h2 className="mt-6 text-3xl font-bold leading-[1.15] tracking-tight text-[#0B1F3A] sm:mt-8 sm:text-4xl md:text-5xl lg:text-6xl">
             We’d like to hear
-            <br />
-            from you.
+            <br className="hidden md:block" />
+            {" "}from you.
           </h2>
-          <p className="mt-10 max-w-[620px] text-xl leading-9 text-[#5b6676]">
+          <p className="mt-6 max-w-[620px] text-base leading-7 text-[#5b6676] sm:mt-8 sm:text-lg sm:leading-8 md:mt-10 md:text-xl md:leading-9">
             Whether you’re exploring outsourcing, seeking talent or considering your next career move,
             connect with our team.
           </p>
@@ -104,7 +104,7 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
               <Mail className="mt-1 h-7 w-7 shrink-0 text-[#1BB5A6]" aria-hidden />
               <div>
                 <p className="text-lg font-bold text-[#0B1F3A]">Email us</p>
-                <a href={`mailto:${EMAIL}`} className="mt-1 block text-xl text-[#5b6676] hover:text-[#1BB5A6]">
+                <a href={`mailto:${EMAIL}`} className="mt-1 block break-all text-base text-[#5b6676] hover:text-[#1BB5A6] sm:text-xl">
                   {EMAIL}
                 </a>
               </div>
@@ -113,7 +113,7 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
               <MapPin className="mt-1 h-7 w-7 shrink-0 text-[#1BB5A6]" aria-hidden />
               <div>
                 <p className="text-lg font-bold text-[#0B1F3A]">Our location</p>
-                <p className="mt-1 text-xl leading-8 text-[#5b6676]">
+                <p className="mt-1 text-base leading-7 text-[#5b6676] sm:text-xl sm:leading-8">
                   Nairobi, Kenya
                   <br />
                   Office address to be confirmed.
@@ -124,7 +124,7 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
               <Clock className="mt-1 h-7 w-7 shrink-0 text-[#1BB5A6]" aria-hidden />
               <div>
                 <p className="text-lg font-bold text-[#0B1F3A]">Connect with our team</p>
-                <p className="mt-1 text-xl leading-8 text-[#5b6676]">
+                <p className="mt-1 text-base leading-7 text-[#5b6676] sm:text-xl sm:leading-8">
                   WhatsApp: +254 722 100 312
                   <br />
                   Business hours to be confirmed.
@@ -133,7 +133,7 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
             </li>
           </ul>
 
-          <p className="mt-12 text-base text-[#5b6676]">
+          <p className="mt-8 break-words text-base text-[#5b6676] sm:mt-12">
             For careers and candidate enquiries, visit our{" "}
             <Link href="/careers" className="font-semibold text-[#1BB5A6] hover:underline">
               Careers
@@ -145,9 +145,9 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
         {/* Form card */}
         <div
           id="enquiry-form"
-          className="scroll-mt-6 rounded-md border border-slate-200 bg-white p-8 md:p-12"
+          className="scroll-mt-6 rounded-md border border-slate-200 bg-white p-4 sm:p-8 md:p-12"
         >
-          <h2 className="text-4xl font-bold tracking-tight text-[#0B1F3A]">Tell us about your business.</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-[#0B1F3A] sm:text-3xl md:text-4xl">Tell us about your business.</h2>
           <p className="mt-4 text-base text-[#5b6676]">
             Online submissions are not connected yet. You can contact us directly at {EMAIL}.
           </p>
@@ -177,14 +177,14 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href={mailto}
-                  className="inline-flex items-center gap-3 rounded-sm bg-[#D4A24C] px-7 py-4 text-lg font-semibold text-[#0B1F3A] hover:bg-[#c4923d]"
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-sm bg-[#D4A24C] px-5 py-4 text-base font-semibold text-[#0B1F3A] hover:bg-[#c4923d] sm:w-auto sm:px-7 sm:text-lg"
                 >
                   Send by email <ArrowRight className="h-5 w-5" aria-hidden />
                 </a>
                 <button
                   type="button"
                   onClick={() => setReviewing(false)}
-                  className="rounded-sm border border-slate-300 px-7 py-4 text-lg font-semibold text-[#0B1F3A] hover:border-[#1BB5A6]"
+                  className="min-h-11 w-full rounded-sm border border-slate-300 px-5 py-4 text-base font-semibold text-[#0B1F3A] hover:border-[#1BB5A6] sm:w-auto sm:px-7 sm:text-lg"
                 >
                   Edit enquiry
                 </button>
@@ -250,7 +250,7 @@ export default function ContactSection({ initialEnquiry }: { initialEnquiry?: st
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-3 rounded-sm bg-[#D4A24C] px-7 py-4 text-lg font-semibold text-[#0B1F3A] hover:bg-[#c4923d]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-sm bg-[#D4A24C] px-5 py-4 text-base font-semibold text-[#0B1F3A] hover:bg-[#c4923d] sm:w-auto sm:px-7 sm:text-lg"
               >
                 Review Enquiry <ArrowRight className="h-5 w-5" aria-hidden />
               </button>

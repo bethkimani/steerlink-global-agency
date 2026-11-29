@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { TopBarAndHeader } from "@/components/TopBarAndHeader";
 import { Footer } from "@/components/Footer";
 import PageHero from "@/components/ui/PageHero";
@@ -9,12 +10,16 @@ export const metadata: Metadata = {
   description: "Connect with the Steerlink team about outsourcing, hiring or careers.",
 };
 
-// Next 14: use { searchParams: { enquiry?: string } } and drop the await
-type Props = { searchParams: Promise<{ enquiry?: string }> };
+type Props = { searchParams: Promise<{ enquiry?: string | string[] }> };
 
-export default async function ContactPage({ searchParams }: Props) {
+async function ContactEnquiry({ searchParams }: Props) {
   const { enquiry } = await searchParams;
+  const initialEnquiry = Array.isArray(enquiry) ? enquiry[0] : enquiry;
 
+  return <ContactSection initialEnquiry={initialEnquiry} />;
+}
+
+export default function ContactPage({ searchParams }: Props) {
   return (
     <main className="min-h-screen bg-white text-slate-900">
       <TopBarAndHeader />
@@ -23,7 +28,9 @@ export default async function ContactPage({ searchParams }: Props) {
         title="Let’s start a conversation."
         subtitle="Tell us about your goals and we’ll help you find the right people, processes and support."
       />
-      <ContactSection initialEnquiry={enquiry} />
+      <Suspense fallback={<div className="min-h-[700px] bg-[#F4F7FB] md:min-h-[900px]" />}>
+        <ContactEnquiry searchParams={searchParams} />
+      </Suspense>
       <Footer />
     </main>
   );

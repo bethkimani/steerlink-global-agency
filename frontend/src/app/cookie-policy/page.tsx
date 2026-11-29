@@ -99,7 +99,7 @@ const sections: LegalSection[] = [
           settings. You can change your mind at any time:
         </p>
         <p>
-          <CookieSettingsButton className="inline-flex rounded-sm bg-[#D4A24C] px-6 py-3 text-base font-semibold !text-[#0B1F3A] no-underline transition hover:bg-[#c4923d]">
+          <CookieSettingsButton className="inline-flex min-h-11 w-full items-center justify-center rounded-sm bg-[#D4A24C] px-5 py-3 text-base font-semibold !text-[#0B1F3A] no-underline transition hover:bg-[#c4923d] sm:w-auto sm:px-6">
             Open cookie settings
           </CookieSettingsButton>
         </p>

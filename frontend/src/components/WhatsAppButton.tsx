@@ -26,15 +26,20 @@ export default function WhatsAppButton() {
 
   // Restore the last position and keep it on screen when the window resizes
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setPos(clamp(JSON.parse(raw) as Pos));
-    } catch {
-      /* storage unavailable: use default position */
-    }
+    const restoreFrame = window.requestAnimationFrame(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) setPos(clamp(JSON.parse(raw) as Pos));
+      } catch {
+        /* storage unavailable: use default position */
+      }
+    });
     const onResize = () => setPos((p) => (p ? clamp(p) : p));
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(restoreFrame);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {

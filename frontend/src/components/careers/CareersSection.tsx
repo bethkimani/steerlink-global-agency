@@ -8,7 +8,7 @@ import { jobs, departments, locations } from "@/lib/jobs";
 const EMAIL = "info@steerlinkcx.com";
 
 const inputClass =
-  "mt-3 w-full rounded-sm border border-slate-200 bg-[#F4F7FB] px-5 py-4 text-lg text-[#0B1F3A] placeholder:text-slate-400 focus:border-[#1BB5A6] focus:outline-none focus:ring-2 focus:ring-[#1BB5A6]/30";
+  "mt-3 min-w-0 w-full rounded-sm border border-slate-200 bg-[#F4F7FB] px-4 py-4 text-base text-[#0B1F3A] placeholder:text-slate-400 focus:border-[#1BB5A6] focus:outline-none focus:ring-2 focus:ring-[#1BB5A6]/30 sm:px-5 sm:text-lg";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -51,13 +51,13 @@ export default function CareersSection() {
   };
 
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-[60px]">
+    <section className="bg-white py-12 sm:py-16 md:py-28">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-[60px]">
         <Eyebrow>Opportunities</Eyebrow>
-        <h2 className="mt-8 text-5xl font-bold tracking-tight text-[#0B1F3A] md:text-6xl">Your next chapter.</h2>
+        <h2 className="mt-6 text-3xl font-bold tracking-tight text-[#0B1F3A] sm:mt-8 sm:text-4xl md:text-5xl lg:text-6xl">Your next chapter.</h2>
 
         {/* Filters */}
-        <div className="mt-14 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
+        <div className="mt-10 grid gap-5 md:mt-14 md:grid-cols-[2fr_1fr_1fr] md:gap-6">
           <Field label="Search opportunities">
             <input
               type="search"
@@ -95,17 +95,17 @@ export default function CareersSection() {
                     <h3 className="text-2xl font-bold text-[#0B1F3A]">{job.title}</h3>
                     <p className="mt-2 text-lg text-[#5b6676]">{job.summary}</p>
                   </div>
-                  <p className="text-base font-semibold text-[#1BB5A6]">
+                  <p className="break-words text-base font-semibold text-[#1BB5A6] sm:text-lg">
                     {job.department} · {job.location} · {job.type}
                   </p>
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="flex flex-col items-center py-20 text-center">
+            <div className="flex flex-col items-center py-12 text-center sm:py-20">
               <Briefcase className="h-12 w-12 text-[#1BB5A6]" strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-6 text-3xl font-bold text-[#0B1F3A]">No matching opportunities</h3>
-              <p className="mt-4 text-lg text-[#5b6676]">
+              <h3 className="mt-6 text-2xl font-bold text-[#0B1F3A] sm:text-3xl">No matching opportunities</h3>
+              <p className="mt-4 text-base text-[#5b6676] sm:text-lg">
                 We only list confirmed openings. Check back for future opportunities.
               </p>
             </div>
@@ -113,11 +113,11 @@ export default function CareersSection() {
         </div>
 
         {/* Stay connected */}
-        <div className="mx-auto mt-4 max-w-[1000px] border-t border-slate-200 pt-20">
-          <h2 className="text-4xl font-bold tracking-tight text-[#0B1F3A] md:text-6xl">
+        <div className="mx-auto mt-4 max-w-[1000px] border-t border-slate-200 pt-12 sm:pt-20">
+          <h2 className="text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl md:text-5xl lg:text-6xl">
             Stay connected to future possibilities.
           </h2>
-          <p className="mt-10 max-w-[760px] text-xl leading-9 text-[#5b6676]">
+          <p className="mt-6 max-w-[760px] break-words text-base leading-7 text-[#5b6676] sm:mt-10 sm:text-lg sm:leading-8 md:text-xl md:leading-9">
             Interested in joining our team? Prepare your details below or email {EMAIL}. Online CV
             submissions are not connected yet.
           </p>
@@ -126,14 +126,14 @@ export default function CareersSection() {
             type="button"
             onClick={() => setShowCv((s) => !s)}
             aria-expanded={showCv}
-            className="mt-10 inline-flex items-center gap-3 rounded-sm bg-[#1BB5A6] px-7 py-4 text-lg font-semibold text-white hover:bg-[#16a093]"
+            className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-sm bg-[#1BB5A6] px-5 py-4 text-base font-semibold text-white hover:bg-[#16a093] sm:mt-10 sm:w-auto sm:px-7 sm:text-lg"
           >
             <Upload className="h-5 w-5" aria-hidden />
             Prepare your CV details
           </button>
 
           {showCv && (
-            <form onSubmit={onCvSubmit} className="mt-10 space-y-6 rounded-md border border-slate-200 bg-white p-8">
+            <form onSubmit={onCvSubmit} className="mt-10 space-y-6 rounded-md border border-slate-200 bg-white p-4 sm:p-8">
               <div className="grid gap-6 sm:grid-cols-2">
                 <Field label="Full name *">
                   <input required value={cv.name} onChange={(e) => setCv({ ...cv, name: e.target.value })} className={inputClass} />
@@ -159,7 +159,7 @@ export default function CareersSection() {
               <p className="text-sm text-[#5b6676]">
                 This opens an email draft to {EMAIL}. Attach your CV before sending. We do not guarantee employment.
               </p>
-              <button type="submit" className="rounded-sm bg-[#D4A24C] px-7 py-4 text-lg font-semibold text-[#0B1F3A] hover:bg-[#c4923d]">
+              <button type="submit" className="min-h-11 w-full rounded-sm bg-[#D4A24C] px-5 py-4 text-base font-semibold text-[#0B1F3A] hover:bg-[#c4923d] sm:w-auto sm:px-7 sm:text-lg">
                 Open email draft
               </button>
             </form>

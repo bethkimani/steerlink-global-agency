@@ -63,7 +63,7 @@ export function HeroSection() {
 
   return (
     <section className="w-full">
-      <div className="relative h-[520px] overflow-hidden bg-brand-navy text-white sm:h-[580px]">
+      <div className="relative overflow-hidden bg-brand-navy text-white">
         <Image
           src="/hero-cx-agent.jpg.jpg"
           alt="Customer experience specialist in Nairobi contact centre"
@@ -74,12 +74,12 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/95 via-brand-navy/75 to-brand-navy/35" />
 
-        <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col justify-between px-4 py-10 sm:min-h-[580px] sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-4 pt-4">
-            <p className="text-xs font-bold tracking-widest text-amber-400">
+            <p className="text-[10px] font-bold tracking-wide text-amber-400 sm:text-xs sm:tracking-widest">
               — {currentSlide.eyebrow}
             </p>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
               {currentSlide.headingLine1}{" "}
               <span className="block text-amber-400">
                 {currentSlide.headingHighlight}
@@ -101,42 +101,44 @@ export function HeroSection() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/15 pt-4">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-4">
               <span className="text-sm font-bold tracking-wider">
                 {currentSlide.indexLabel}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-0.5 sm:gap-2">
                 {HERO_SLIDES.map((slide, idx) => (
                   <button
                     key={slide.indexLabel}
                     type="button"
                     aria-label={`Go to slide ${idx + 1}`}
                     onClick={() => setActiveIndex(idx)}
-                    className={`h-1.5 rounded-full transition-all ${
+                    className="flex h-11 w-11 items-center justify-center"
+                  >
+                    <span className={`h-1.5 rounded-full transition-all ${
                       idx === activeIndex
                         ? "w-10 bg-brand-amber"
                         : "w-4 bg-white/40"
-                    }`}
-                  />
+                    }`} />
+                  </button>
                 ))}
               </div>
               <button
                 type="button"
                 aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
                 onClick={() => setIsPaused((p) => !p)}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 text-xs font-bold hover:bg-white/15"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-xs font-bold hover:bg-white/15"
               >
                 {isPaused ? "▶" : "❚❚"}
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2">
               <button
                 type="button"
                 aria-label="Previous slide"
                 onClick={prevSlide}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-sm hover:bg-white/15"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-sm hover:bg-white/15"
               >
                 ←
               </button>
@@ -144,7 +146,7 @@ export function HeroSection() {
                 type="button"
                 aria-label="Next slide"
                 onClick={nextSlide}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-sm hover:bg-white/15"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-sm hover:bg-white/15"
               >
                 →
               </button>

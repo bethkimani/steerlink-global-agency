@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="bg-slate-950 px-4 pt-14 pb-8 text-slate-300 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
           <div className="space-y-3">
             <p className="text-xl font-extrabold tracking-wide text-white">
               STEERLINK <span className="text-amber-400">GLOBAL</span>
@@ -21,7 +21,7 @@ export function Footer() {
             </p>
             <div className="space-y-1 pt-1 text-xs text-slate-300">
               <p>📍 Nairobi, Kenya</p>
-              <p>info@steerlinkcx.com</p>
+              <p className="break-all">info@steerlinkcx.com</p>
             </div>
           </div>
 
@@ -101,7 +101,7 @@ export function Footer() {
             </p>
             <a
               href="mailto:hello@steerlinkglobal.com"
-              className="inline-block rounded-md bg-brand-amber px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95"
+              className="inline-flex min-h-11 items-center rounded-md bg-brand-amber px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95"
             >
               Start a Conversation →
             </a>
@@ -113,7 +113,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400">
           <p>© 2026 Steerlink Global Agency Ltd.</p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-slate-200">
               Privacy Policy
             </Link>
@@ -123,7 +123,7 @@ export function Footer() {
             <Link href="/cookie-policy" className="hover:text-slate-200">
               Cookie Policy
             </Link>
-            <CookieSettingsButton className="hover:text-slate-200" />
+            <CookieSettingsButton className="inline-flex min-h-11 items-center hover:text-slate-200" />
           </div>
         </div>
       </div>

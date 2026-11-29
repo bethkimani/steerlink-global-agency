@@ -8,17 +8,17 @@ const items = [
 
 export default function TeamStandards() {
   return (
-    <section className="bg-[#F4F7FB] py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-[60px]">
+    <section className="bg-[#F4F7FB] py-12 sm:py-20 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 md:px-[60px]">
         <Eyebrow>Your team. Your standards.</Eyebrow>
-        <h2 className="mt-8 text-4xl font-bold tracking-tight text-[#0B1F3A] md:text-6xl">
+        <h2 className="mt-6 text-3xl font-bold tracking-tight text-[#0B1F3A] sm:mt-8 sm:text-4xl md:text-5xl lg:text-6xl">
           Designed to work as part of your business.
         </h2>
-        <div className="mt-16 grid gap-12 md:grid-cols-3 md:gap-16">
+        <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:gap-16">
           {items.map((i) => (
             <div key={i.title}>
-              <h3 className="text-2xl font-bold text-[#0B1F3A]">{i.title}</h3>
-              <p className="mt-4 text-lg leading-8 text-[#5b6676]">{i.text}</p>
+              <h3 className="text-xl font-bold text-[#0B1F3A] sm:text-2xl">{i.title}</h3>
+              <p className="mt-4 text-base leading-7 text-[#5b6676] sm:text-lg sm:leading-8">{i.text}</p>
             </div>
           ))}
         </div>

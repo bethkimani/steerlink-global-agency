@@ -1,0 +1,33 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+@keyframes marketsRightToLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-markets-rtl {
+  display: flex;
+  width: max-content;
+  animation: marketsRightToLeft 26s linear infinite;
+}
+
+.animate-markets-rtl:hover {
+  animation-play-state: paused;
+}

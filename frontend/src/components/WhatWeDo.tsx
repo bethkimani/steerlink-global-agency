@@ -1,100 +1,122 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarDays,
+  Globe,
+  Headset,
+  Monitor,
+  Users,
+  Workflow,
+} from "lucide-react";
 
 const SERVICES_LIST = [
   {
     num: "01",
+    icon: Headset,
     title: "Customer Experience & Contact Centre",
     description:
       "Every conversation is an opportunity to build trust. Make yours count.",
+    href: "/services/customer-experience",
   },
   {
     num: "02",
+    icon: Workflow,
     title: "Business Process Outsourcing",
     description: "Simplify your operations. Give your business room to grow.",
+    href: "/#request-proposal",
   },
   {
     num: "03",
+    icon: Globe,
     title: "Multilingual Customer Support",
-    description: "Speak your customers' language. Connect beyond borders.",
+    description: "Speak your customers’ language. Connect beyond borders.",
+    href: "/#request-proposal",
   },
   {
     num: "04",
+    icon: Monitor,
     title: "Technical Support & Helpdesk",
     description: "Practical answers. Faster resolutions. Happier customers.",
+    href: "/#request-proposal",
   },
   {
     num: "05",
+    icon: CalendarDays,
     title: "Virtual Assistant Services",
     description: "The right support behind your next big move.",
+    href: "/#request-proposal",
   },
   {
     num: "06",
+    icon: Users,
     title: "Recruitment & Workforce Solutions",
     description: "Exceptional people. A stronger future for your business.",
+    href: "/#request-proposal",
   },
 ];
 
 export function WhatWeDo() {
   return (
-    <section
-      id="services"
-      className="border-y border-slate-200 bg-slate-50 px-4 py-16 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-7xl space-y-10">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-              — WHAT WE DO
-            </p>
-            <h2 className="text-3xl font-extrabold text-brand-navy sm:text-4xl">
-              Your ambitions. Our expertise.
+    <section id="services" className="bg-[#F4F7FB] py-20 md:py-28">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-[60px]">
+        {/* Header */}
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <div className="flex items-center gap-4">
+              <span className="h-[2px] w-9 bg-brand-amber" />
+              <p className="text-sm font-bold uppercase tracking-wide text-brand-teal">
+                What we do
+              </p>
+            </div>
+            <h2 className="mt-8 text-5xl font-bold leading-[1.1] tracking-tight text-brand-navy md:text-6xl">
+              Your ambitions.
+              <br />
+              Our expertise.
             </h2>
           </div>
-          <div className="max-w-md space-y-2">
-            <p className="text-sm text-slate-600">
+
+          <div className="lg:max-w-[560px] lg:justify-self-end lg:pt-10">
+            <p className="text-xl leading-9 text-slate-500">
               Connected solutions that strengthen your operations, elevate
               customer experiences and unlock the potential of your people.
             </p>
             <Link
-              href="#services"
-              className="inline-block text-sm font-bold text-brand-navy hover:text-brand-teal"
+              href="/#services"
+              className="mt-8 inline-flex items-center gap-3 text-xl font-medium text-brand-navy transition hover:text-brand-teal"
             >
-              View all services →
+              View all services
+              <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES_LIST.map((service) => (
-            <article
-              key={service.num}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        {/* Cards */}
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {SERVICES_LIST.map(({ num, icon: Icon, title, description, href }) => (
+            <Link
+              key={num}
+              href={href}
+              className="group flex flex-col rounded-md border border-slate-200 bg-white p-10 transition hover:border-brand-teal hover:shadow-lg"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-sm font-bold text-brand-teal">
-                    {service.num}
-                  </span>
-                  <span className="text-2xl font-extrabold text-slate-200">
-                    {service.num}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-xl font-bold text-brand-navy">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  {service.description}
-                </p>
+              <div className="flex items-start justify-between">
+                <span className="flex h-[72px] w-[72px] items-center justify-center rounded-md bg-teal-50 text-brand-teal">
+                  <Icon className="h-8 w-8" strokeWidth={1.5} />
+                </span>
+                <span className="text-3xl font-light text-slate-200">{num}</span>
               </div>
-              <div className="mt-6">
-                <Link
-                  href="#request-proposal"
-                  className="text-sm font-semibold text-brand-navy hover:text-brand-teal"
-                >
-                  Explore service →
-                </Link>
-              </div>
-            </article>
+
+              <h3 className="mt-10 text-3xl font-bold leading-tight text-brand-navy">
+                {title}
+              </h3>
+              <p className="mt-5 text-lg leading-8 text-slate-500">
+                {description}
+              </p>
+
+              <span className="mt-auto inline-flex items-center gap-3 pt-10 text-base font-semibold text-brand-navy transition group-hover:text-brand-teal">
+                Explore service
+                <ArrowRight className="h-5 w-5" />
+              </span>
+            </Link>
           ))}
         </div>
       </div>

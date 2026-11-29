@@ -97,12 +97,6 @@ export function HeroSection() {
                 >
                   Explore Recruitment →
                 </Link>
-                <Link
-                  href="#request-proposal"
-                  className="rounded-md border border-white/40 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
-                >
-                  Let&apos;s Talk →
-                </Link>
               </div>
             )}
           </div>

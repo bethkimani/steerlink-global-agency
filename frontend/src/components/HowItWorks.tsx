@@ -37,20 +37,20 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
     >
-      <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div className="space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
+      <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="space-y-3">
+          <p className="text-sm font-bold uppercase tracking-wider text-brand-teal">
             — HOW IT WORKS
           </p>
-          <h2 className="text-3xl font-extrabold text-brand-navy sm:text-4xl">
+          <h2 className="text-4xl font-extrabold text-brand-navy md:text-5xl">
             A clear path to a stronger partnership.
           </h2>
         </div>
         <Link
           href="/about"
-          className="text-sm font-bold text-brand-navy hover:text-brand-teal"
+          className="text-lg font-bold text-brand-navy hover:text-brand-teal"
         >
           Our approach →
         </Link>
@@ -60,15 +60,15 @@ export function HowItWorks() {
         {HOW_IT_WORKS_STEPS.map((step) => (
           <div
             key={step.num}
-            className="space-y-2 border-t-2 border-brand-teal pt-4"
+            className="space-y-3 border-t-2 border-brand-teal pt-6"
           >
-            <p className="text-2xl font-extrabold text-brand-teal">
+            <p className="text-4xl font-extrabold text-brand-teal">
               {step.num}
             </p>
-            <h3 className="text-base font-bold text-brand-navy">
+            <h3 className="text-xl font-bold text-brand-navy">
               {step.title}
             </h3>
-            <p className="text-xs leading-relaxed text-slate-600">
+            <p className="text-base leading-7 text-slate-600">
               {step.description}
             </p>
           </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import CookieConsent from "@/components/CookieConsent";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Steerlink Global Agency Ltd | From Nairobi. To your world.",
@@ -16,6 +18,8 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-white text-slate-900 antialiased">
         {children}
+        <CookieConsent />
+        <WhatsAppButton />
       </body>
     </html>
   );

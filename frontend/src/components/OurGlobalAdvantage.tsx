@@ -1,49 +1,80 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Check, Globe } from "lucide-react";
+
+const POINTS = [
+  "A people-first approach to service delivery",
+  "Solutions aligned with your market and workflows",
+  "Flexible support for growing businesses",
+];
 
 export function OurGlobalAdvantage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid items-center gap-10 lg:grid-cols-2">
-        <div className="relative overflow-hidden rounded-xl border border-slate-200">
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-[60px] lg:grid-cols-2 lg:gap-20">
+        {/* Image card */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-md lg:aspect-auto lg:h-[630px]">
           <Image
             src="/nairobi-team-collab.jpg.jpg"
             alt="Kenyan customer experience team collaborating in Nairobi"
-            width={1200}
-            height={800}
-            className="h-80 w-full object-cover sm:h-96"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
           />
-          <div className="bg-brand-navy px-5 py-4 text-white">
-            <p className="text-sm font-bold">Local expertise.</p>
-            <p className="text-xs text-slate-300">International perspective.</p>
+          <div className="absolute inset-x-[38px] bottom-[38px] flex items-center gap-6 bg-[#071E3D] px-9 py-8 text-white">
+            <Globe
+              className="h-9 w-9 shrink-0 text-brand-amber"
+              strokeWidth={1.5}
+            />
+            <div>
+              <p className="text-xl font-normal">Local expertise.</p>
+              <p className="mt-1 text-xl font-bold">International perspective.</p>
+            </div>
           </div>
         </div>
 
-        <div className="space-y-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-            — OUR GLOBAL ADVANTAGE
-          </p>
-          <h2 className="text-3xl font-extrabold leading-tight text-brand-navy sm:text-4xl">
-            Rooted in Kenya. Ready for the{" "}
-            <span className="text-brand-teal">world.</span>
+        {/* Text column */}
+        <div>
+          <div className="flex items-center gap-4">
+            <span className="h-[2px] w-9 bg-brand-amber" />
+            <p className="text-sm font-bold uppercase tracking-wide text-brand-teal">
+              Our global advantage
+            </p>
+          </div>
+
+          <h2 className="mt-8 text-5xl font-bold leading-[1.1] tracking-tight text-brand-navy md:text-6xl">
+            Rooted in Kenya.
+            <br />
+            Ready for the <span className="text-brand-teal">world.</span>
           </h2>
-          <p className="text-sm text-slate-600 sm:text-base">
+
+          <p className="mt-10 max-w-[720px] text-xl leading-9 text-slate-500">
             People make the difference. From Nairobi, we connect international
             businesses with dedicated talent and a partnership mindset.
           </p>
-          <ul className="space-y-2 text-sm font-medium text-slate-700">
-            <li>✓ A people-first approach to service delivery</li>
-            <li>✓ Solutions aligned with your market and workflows</li>
-            <li>✓ Flexible support for growing businesses</li>
+
+          <ul className="mt-10 space-y-5">
+            {POINTS.map((point) => (
+              <li
+                key={point}
+                className="flex items-center gap-5 text-lg text-brand-navy"
+              >
+                <Check
+                  className="h-6 w-6 shrink-0 text-brand-teal"
+                  strokeWidth={1.75}
+                />
+                {point}
+              </li>
+            ))}
           </ul>
-          <div className="pt-2">
-            <Link
-              href="/about"
-              className="inline-block rounded-md bg-brand-teal px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
-            >
-              Discover the Steerlink advantage →
-            </Link>
-          </div>
+
+          <Link
+            href="/about"
+            className="mt-12 inline-flex items-center gap-4 rounded-sm bg-brand-teal px-12 py-5 text-xl font-medium text-brand-navy transition hover:opacity-95"
+          >
+            Discover the Steerlink advantage
+            <ArrowRight className="h-5 w-5" />
+          </Link>
         </div>
       </div>
     </section>

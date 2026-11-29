@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 export function Footer() {
   return (
@@ -113,16 +114,16 @@ export function Footer() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-400">
           <p>© 2026 Steerlink Global Agency Ltd.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <Link href="/about" className="hover:text-slate-200">
+            <Link href="/privacy-policy" className="hover:text-slate-200">
               Privacy Policy
             </Link>
-            <Link href="/about" className="hover:text-slate-200">
+            <Link href="/terms" className="hover:text-slate-200">
               Terms &amp; Conditions
             </Link>
-            <Link href="/about" className="hover:text-slate-200">
+            <Link href="/cookie-policy" className="hover:text-slate-200">
               Cookie Policy
             </Link>
-            <span>Cookie settings</span>
+            <CookieSettingsButton className="hover:text-slate-200" />
           </div>
         </div>
       </div>
